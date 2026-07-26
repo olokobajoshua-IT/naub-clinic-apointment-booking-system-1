@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Appointments — NAUB Clinic</title>
+  <meta name="description" content="Find, view, or cancel your NAUB Clinic appointment. Staff can view and manage all bookings.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a href="index.html" class="brand">
+        <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+          <circle cx="24" cy="24" r="22" fill="#E0A458"/>
+          <path d="M24 12 L24 36 M12 24 L36 24" stroke="#1B4B43" stroke-width="5" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-name">NAUB Clinic</span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="departments.html">Departments</a></li>
+          <li><a href="book-appointment.html">Book Appointment</a></li>
+          <li><a href="my-appointments.html" aria-current="page">My Appointments</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+
+    <section class="hero" style="padding-bottom: var(--space-3);">
+      <div class="container">
+        <p class="eyebrow">Manage appointments</p>
+        <h1>Find or manage a booking</h1>
+        <p>Patients can look up their own appointments. Clinic staff can sign in to the
+          dashboard to view and manage every booking.</p>
+      </div>
+    </section>
+
+    <section class="section container">
+
+      <!-- Tab controls -->
+      <div class="tab-buttons" role="tablist" aria-label="Appointment management views">
+        <button id="tab-btn-patient" role="tab" aria-selected="true" aria-controls="tab-patient">
+          Patient lookup
+        </button>
+        <button id="tab-btn-staff" role="tab" aria-selected="false" aria-controls="tab-staff">
+          Staff dashboard
+        </button>
+      </div>
+
+      <!-- ============================ PATIENT LOOKUP ============================ -->
+      <div id="tab-patient" class="tab-panel active" role="tabpanel" aria-labelledby="tab-btn-patient">
+
+        <form id="lookup-form" class="form-panel" novalidate style="margin-bottom: var(--space-3);">
+          <fieldset>
+            <legend>Find your appointments</legend>
+            <div class="form-row two-up">
+              <div class="field">
+                <label for="lookup-phone">Phone number</label>
+                <input type="tel" id="lookup-phone" name="lookup-phone" autocomplete="tel" aria-describedby="lookup-hint">
+              </div>
+              <div class="field">
+                <label for="lookup-email">Email address</label>
+                <input type="email" id="lookup-email" name="lookup-email" autocomplete="email">
+              </div>
+            </div>
+            <p id="lookup-hint" class="hint">Enter the phone number or email you used when booking.</p>
+            <button type="submit" class="btn btn-primary">Find my appointments</button>
+          </fieldset>
+        </form>
+
+        <div id="patient-alert" class="alert" role="status" aria-live="polite"></div>
+        <div id="patient-results"></div>
+      </div>
+
+      <!-- ============================ STAFF DASHBOARD ============================ -->
+      <div id="tab-staff" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-staff">
+
+        <div id="staff-login" class="form-panel">
+          <fieldset>
+            <legend>Staff sign-in</legend>
+            <p class="hint">Demo access code: <code>naub-staff</code>. This is a
+              front-end demo, not real authentication — a production system would
+              verify staff logins on a server.</p>
+            <div class="form-row two-up">
+              <div class="field" id="field-staff-code">
+                <label for="staff-code">Access code</label>
+                <input type="password" id="staff-code" name="staff-code" autocomplete="off">
+                <span class="error-text">Incorrect access code.</span>
+              </div>
+            </div>
+            <button type="button" id="staff-login-btn" class="btn btn-primary">Sign in</button>
+          </fieldset>
+        </div>
+
+        <div id="staff-dashboard" style="display:none;">
+          <div class="filter-bar">
+            <div class="field">
+              <label for="filter-department">Filter by department</label>
+              <select id="filter-department">
+                <option value="">All departments</option>
+                <option value="General Medicine">General Medicine</option>
+                <option value="Dental Care">Dental Care</option>
+                <option value="Mental Health &amp; Counselling">Mental Health &amp; Counselling</option>
+                <option value="Physiotherapy">Physiotherapy</option>
+                <option value="Pharmacy Consultation">Pharmacy Consultation</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="filter-status">Filter by status</label>
+              <select id="filter-status">
+                <option value="">All statuses</option>
+                <option value="Booked">Booked</option>
+                <option value="Completed">Completed</option>
+                <option value="Cancelled">Cancelled</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="overflow-x:auto;">
+            <table class="data-table">
+              <caption>All patient appointments</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Reference</th>
+                  <th scope="col">Patient</th>
+                  <th scope="col">Department</th>
+                  <th scope="col">Doctor</th>
+                  <th scope="col">Date &amp; time</th>
+                  <th scope="col">Status</th>
+                  <th scope="col">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="staff-table-body">
+                <!-- Rows injected by JS -->
+              </tbody>
+            </table>
+          </div>
+          <div id="staff-empty" class="empty-state" style="display:none; margin-top: var(--space-2);">
+            No appointments match this filter yet.
+          </div>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h2 style="color:white;font-size:1.1rem;">NAUB Clinic</h2>
+        <p>Online appointment booking for students and staff.</p>
+      </div>
+      <div>
+        <h3 style="color:white;font-size:1rem;">Contact</h3>
+        <p>Student Affairs Complex, NAUB Campus<br>
+          <a href="tel:+2340123456789">+234 8107 148 706</a><br>
+          <a href="mailto:clinic@naub.edu.example">clinic@naub.edu.example</a></p>
+      </div>
+      <nav aria-label="Footer navigation">
+        <h3 style="color:white;font-size:1rem;">Quick links</h3>
+        <ul style="list-style:none;padding:0;">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="departments.html">Departments</a></li>
+          <li><a href="book-appointment.html">Book Appointment</a></li>
+          <li><a href="my-appointments.html">My Appointments</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; 2026 NAUB Clinic. All rights reserved. &middot; A Group B project. <a href="index.html#team">Meet the team</a></p>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script src="js/my-appointments.js"></script>
+</body>
+</html>

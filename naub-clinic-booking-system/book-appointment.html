@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book an Appointment — NAUB Clinic</title>
+  <meta name="description" content="Book a NAUB Clinic appointment online — choose a department, doctor, and time slot.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a href="index.html" class="brand">
+        <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+          <circle cx="24" cy="24" r="22" fill="#E0A458"/>
+          <path d="M24 12 L24 36 M12 24 L36 24" stroke="#1B4B43" stroke-width="5" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-name">NAUB Clinic</span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="departments.html">Departments</a></li>
+          <li><a href="book-appointment.html" aria-current="page">Book Appointment</a></li>
+          <li><a href="my-appointments.html">My Appointments</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+
+    <section class="hero" style="padding-bottom: var(--space-3);">
+      <div class="container">
+        <p class="eyebrow">Book an appointment</p>
+        <h1>Reserve your slot at NAUB Clinic</h1>
+        <p>Fields marked <span class="required-flag" aria-hidden="true">*</span>
+          <span class="visually-hidden">required</span> must be completed. You'll get a
+          booking reference as soon as you submit.</p>
+      </div>
+    </section>
+
+    <section class="section container">
+
+      <!-- Live region: confirmation / error messages announced to screen readers -->
+      <div id="form-alert" class="alert" role="status" aria-live="polite"></div>
+
+      <form id="booking-form" class="form-panel" novalidate>
+
+        <!-- ---- Section 1: patient details ---- -->
+        <fieldset>
+          <legend>Patient details</legend>
+
+          <div class="form-row two-up">
+            <div class="field" id="field-full-name">
+              <label for="full-name">Full name <span class="required-flag" aria-hidden="true">*</span></label>
+              <input type="text" id="full-name" name="full-name" autocomplete="name" required aria-required="true">
+              <span class="error-text">Please enter your full name.</span>
+            </div>
+            <div class="field" id="field-matric">
+              <label for="matric">Matric / Staff ID</label>
+              <input type="text" id="matric" name="matric" aria-describedby="matric-hint">
+              <span id="matric-hint" class="hint">Optional — helps us find your student/staff record.</span>
+            </div>
+          </div>
+
+          <div class="form-row two-up">
+            <div class="field" id="field-phone">
+              <label for="phone">Phone number <span class="required-flag" aria-hidden="true">*</span></label>
+              <input type="tel" id="phone" name="phone" autocomplete="tel" placeholder="e.g. 080 1234 5678"
+                     aria-describedby="phone-hint" required aria-required="true">
+              <span id="phone-hint" class="hint">Used to look up your booking later.</span>
+              <span class="error-text">Please enter a phone number.</span>
+            </div>
+            <div class="field" id="field-email">
+              <label for="email">Email address</label>
+              <input type="email" id="email" name="email" autocomplete="email" aria-describedby="email-hint">
+              <span id="email-hint" class="hint">Optional — we'll send your reference here too.</span>
+              <span class="error-text">Please enter a valid email address.</span>
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- ---- Section 2: appointment details ---- -->
+        <fieldset>
+          <legend>Appointment details</legend>
+
+          <div class="form-row two-up">
+            <div class="field" id="field-department">
+              <label for="department">Department <span class="required-flag" aria-hidden="true">*</span></label>
+              <select id="department" name="department" required aria-required="true">
+                <option value="">Select a department</option>
+                <option value="general">General Medicine</option>
+                <option value="dental">Dental Care</option>
+                <option value="mental-health">Mental Health &amp; Counselling</option>
+                <option value="physio">Physiotherapy</option>
+                <option value="pharmacy">Pharmacy Consultation</option>
+              </select>
+              <span class="error-text">Please choose a department.</span>
+            </div>
+            <div class="field" id="field-doctor">
+              <label for="doctor">Doctor <span class="required-flag" aria-hidden="true">*</span></label>
+              <select id="doctor" name="doctor" required aria-required="true" aria-describedby="doctor-hint" disabled>
+                <option value="">Select a department first</option>
+              </select>
+              <span id="doctor-hint" class="hint">Updates automatically based on the department chosen.</span>
+              <span class="error-text">Please choose a doctor.</span>
+            </div>
+          </div>
+
+          <div class="form-row two-up">
+            <div class="field" id="field-date">
+              <label for="date">Preferred date <span class="required-flag" aria-hidden="true">*</span></label>
+              <input type="date" id="date" name="date" required aria-required="true">
+              <span class="error-text">Please choose a date (today or later).</span>
+            </div>
+            <div class="field" id="field-time">
+              <label for="time">Preferred time <span class="required-flag" aria-hidden="true">*</span></label>
+              <select id="time" name="time" required aria-required="true">
+                <option value="">Select a time</option>
+              </select>
+              <span class="error-text">Please choose a time slot.</span>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="field">
+              <label for="notes">Anything we should know before your visit?</label>
+              <textarea id="notes" name="notes" aria-describedby="notes-hint"></textarea>
+              <span id="notes-hint" class="hint">E.g. allergies, symptoms, or accessibility needs.</span>
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- ---- Section 3: consent ---- -->
+        <fieldset>
+          <legend>Consent</legend>
+          <div class="checkbox-group" style="display:flex;flex-direction:column;gap:0.5rem;">
+            <label style="font-weight:400;display:flex;align-items:center;gap:0.5rem;">
+              <input type="checkbox" id="consent" name="consent" required aria-required="true">
+              I agree to be contacted about this appointment. <span class="required-flag" aria-hidden="true">*</span>
+            </label>
+            <span id="field-consent-error" class="error-text">You must agree before booking.</span>
+          </div>
+        </fieldset>
+
+        <button type="submit" class="btn btn-primary">Confirm booking</button>
+      </form>
+
+      <!-- ---- Confirmation panel, populated by JS after a successful booking ---- -->
+      <div id="confirmation-panel" class="card" style="display:none; margin-top: var(--space-3);">
+        <h3>Booking confirmed</h3>
+        <p>Your reference number is <strong id="confirmation-ref"></strong>.
+          Save it — you'll need it to view or cancel this appointment.</p>
+        <a href="my-appointments.html" class="btn btn-secondary btn-small">Go to My Appointments</a>
+      </div>
+
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h2 style="color:white;font-size:1.1rem;">NAUB Clinic</h2>
+        <p>Online appointment booking for students and staff.</p>
+      </div>
+      <div>
+        <h3 style="color:white;font-size:1rem;">Contact</h3>
+        <p>Student Affairs Complex, NAUB Campus<br>
+          <a href="tel:+2340123456789">+234 08107148706</a><br>
+          <a href="mailto:clinic@naub.edu.example">clinic@naub.edu.example</a></p>
+      </div>
+      <nav aria-label="Footer navigation">
+        <h3 style="color:white;font-size:1rem;">Quick links</h3>
+        <ul style="list-style:none;padding:0;">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="departments.html">Departments</a></li>
+          <li><a href="book-appointment.html">Book Appointment</a></li>
+          <li><a href="my-appointments.html">My Appointments</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; 2026 NAUB Clinic. All rights reserved. &middot; A Group B project. <a href="index.html#team">Meet the team</a></p>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script src="js/book-appointment.js"></script>
+</body>
+</html>

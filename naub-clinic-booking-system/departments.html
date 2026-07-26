@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Departments — NAUB Clinic</title>
+  <meta name="description" content="Departments, doctors, and consultation fees at NAUB Clinic.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a href="index.html" class="brand">
+        <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+          <circle cx="24" cy="24" r="22" fill="#E0A458"/>
+          <path d="M24 12 L24 36 M12 24 L36 24" stroke="#1B4B43" stroke-width="5" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-name">NAUB Clinic</span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="departments.html" aria-current="page">Departments</a></li>
+          <li><a href="book-appointment.html">Book Appointment</a></li>
+          <li><a href="my-appointments.html">My Appointments</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+
+    <section class="hero" style="padding-bottom: var(--space-3);">
+      <div class="container">
+        <p class="eyebrow">Departments</p>
+        <h1>Find the right department for your visit</h1>
+        <p>Each department below is bookable directly from our online system —
+          select it on the booking page to see doctors and open time slots.</p>
+      </div>
+    </section>
+
+    <section class="section container" aria-labelledby="departments-heading">
+      <h2 id="departments-heading" class="visually-hidden">Departments and doctors</h2>
+      <div class="card-grid">
+        <article class="card">
+          <h3>General Medicine</h3>
+          <p>Routine checkups, vaccinations, and treatment for everyday illnesses.</p>
+          <p><strong>Doctors:</strong> Dr. Efe Aliu, Dr. Ngozi Umeh</p>
+        </article>
+        <article class="card">
+          <h3>Dental Care</h3>
+          <p>Cleanings, fillings, extractions, and dental emergencies.</p>
+          <p><strong>Doctors:</strong> Dr. Ibrahim Musa</p>
+        </article>
+        <article class="card">
+          <h3>Mental Health &amp; Counselling</h3>
+          <p>Confidential one-on-one sessions for stress, anxiety, and personal
+            challenges.</p>
+          <p><strong>Doctors:</strong> Counsellor Grace Danjuma</p>
+        </article>
+        <article class="card">
+          <h3>Physiotherapy</h3>
+          <p>Injury recovery, mobility support, and sports-related treatment.</p>
+          <p><strong>Doctors:</strong> Dr. Samuel Terna</p>
+        </article>
+        <article class="card">
+          <h3>Pharmacy Consultation</h3>
+          <p>Medication reviews and guidance on prescriptions.</p>
+          <p><strong>Doctors:</strong> Pharm. Blessing Eze</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section container" aria-labelledby="fees-heading">
+      <h2 id="fees-heading">Consultation fees</h2>
+      <div style="overflow-x:auto;">
+        <table class="data-table">
+          <caption>Standard consultation fees (student ID holders receive a subsidised rate)</caption>
+          <thead>
+            <tr>
+              <th scope="col">Department</th>
+              <th scope="col">Duration</th>
+              <th scope="col">Fee (₦)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>General Medicine</td><td>20 min</td><td>1,500</td></tr>
+            <tr><td>Dental Care</td><td>30 min</td><td>3,000</td></tr>
+            <tr><td>Mental Health &amp; Counselling</td><td>45 min</td><td>Free for students</td></tr>
+            <tr><td>Physiotherapy</td><td>30 min</td><td>2,500</td></tr>
+            <tr><td>Pharmacy Consultation</td><td>15 min</td><td>1,000</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section container text-center">
+      <h2>Seen a department you need?</h2>
+      <a href="book-appointment.html" class="btn btn-primary">Book an appointment</a>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h2 style="color:white;font-size:1.1rem;">NAUB Clinic</h2>
+        <p>Online appointment booking for students and staff.</p>
+      </div>
+      <div>
+        <h3 style="color:white;font-size:1rem;">Contact</h3>
+        <p>Student Affairs Complex, NAUB Campus<br>
+          <a href="tel:+2340123456789">+234 081 071 48706
+        
+          </a><br>
+          <a href="mailto:clinic@naub.edu.example">clinic@naub.edu.example</a></p>
+      </div>
+      <nav aria-label="Footer navigation">
+        <h3 style="color:white;font-size:1rem;">Quick links</h3>
+        <ul style="list-style:none;padding:0;">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="departments.html">Departments</a></li>
+          <li><a href="book-appointment.html">Book Appointment</a></li>
+          <li><a href="my-appointments.html">My Appointments</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; 2026 NAUB Clinic. All rights reserved. &middot; A Group B project. <a href="index.html#team">Meet the team</a></p>
+    </div>
+  </footer>
+
+</body>
+</html>
